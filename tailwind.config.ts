@@ -9,8 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: "#0A0A0A",
+        foreground: "#ffffff",
+        blue: {
+          500: "#3B82F6",
+          600: "#2563EB",
+        },
+        teal: {
+          400: "#4DD9C0",
+        },
+        charcoal: "#111111",
+      },
+      fontFamily: {
+        syne: ["var(--font-syne)", "sans-serif"],
+        "dm-sans": ["var(--font-dm-sans)", "sans-serif"],
+        sans: ["var(--font-dm-sans)", "sans-serif"],
       },
     },
   },
