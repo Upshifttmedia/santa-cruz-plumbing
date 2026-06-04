@@ -31,7 +31,13 @@ export default function RootLayout({
     <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
       <body className="bg-[#0A0A0A] text-white font-sans antialiased">
         {children}
-        {/* GHL Chat Widget goes here */}
+        {/* GHL Chat Widget */}
+        <script
+          src="https://beta.leadconnectorhq.com/loader.js"
+          data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6a1e828d7645b2ba9a6ef2d2"
+          async
+        />
       </body>
     </html>
   );
