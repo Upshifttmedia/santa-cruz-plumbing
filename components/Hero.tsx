@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,38 +37,28 @@ function ParticleCanvas() {
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Grid lines
       ctx.strokeStyle = "rgba(59,130,246,0.04)";
       ctx.lineWidth = 1;
       const step = 60;
       for (let x = 0; x < canvas.width; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
       }
       for (let y = 0; y < canvas.height; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
       }
 
       particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx; p.y += p.vy;
         if (p.x < 0) p.x = canvas.width;
         if (p.x > canvas.width) p.x = 0;
         if (p.y < 0) p.y = canvas.height;
         if (p.y > canvas.height) p.y = 0;
-
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(77,217,192,${p.alpha})`;
         ctx.fill();
       });
 
-      // Connect nearby particles
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -88,10 +79,7 @@ function ParticleCanvas() {
     };
 
     draw();
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
-    };
+    return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
   }, []);
 
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
@@ -100,14 +88,30 @@ function ParticleCanvas() {
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0A0A0A]">
-      {/* Animated background */}
+
+      {/* Full-bleed hero photo — deeply darkened so text pops */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&q=80"
+          alt="Professional plumber at work"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        {/* Heavy dark overlay — keeps the cinematic feel */}
+        <div className="absolute inset-0 bg-[#0A0A0A]/80" />
+        {/* Blue-tinted gradient from bottom */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent" />
+        {/* Radial blue glow at center */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.12)_0%,transparent_65%)]" />
+      </div>
+
+      {/* Particle overlay — sits on top of photo */}
       <ParticleCanvas />
 
-      {/* Radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.08)_0%,transparent_70%)]" />
-
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0A0A0A] to-transparent" />
+      {/* Bottom fade to next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0A0A0A] to-transparent" />
 
       <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto pt-24">
         {/* Emergency badge */}
@@ -139,7 +143,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-white/60 text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-white/70 text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto mb-10 leading-relaxed"
         >
           Fast response. Licensed techs. Available 24/7 for emergencies.
         </motion.p>
@@ -162,7 +166,7 @@ export default function Hero() {
           </a>
           <a
             href="#contact"
-            className="w-full sm:w-auto flex items-center justify-center gap-2 border-2 border-white/20 hover:border-[#3B82F6] text-white hover:text-[#3B82F6] font-bold text-lg px-8 py-4 rounded-xl transition-all duration-200"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 border-2 border-white/30 hover:border-[#3B82F6] bg-white/5 backdrop-blur-sm text-white hover:text-[#3B82F6] font-bold text-lg px-8 py-4 rounded-xl transition-all duration-200"
           >
             Get Free Estimate
           </a>
@@ -173,7 +177,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="flex flex-wrap justify-center gap-6 mt-14 text-white/40 text-sm"
+          className="flex flex-wrap justify-center gap-6 mt-14 text-white/50 text-sm"
         >
           {["Licensed & Insured", "Free Estimates", "Local Business", "5★ Rated"].map((item) => (
             <span key={item} className="flex items-center gap-2">
@@ -189,7 +193,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

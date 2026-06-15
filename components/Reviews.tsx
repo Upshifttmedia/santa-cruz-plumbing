@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const reviews = [
   {
@@ -9,6 +10,8 @@ const reviews = [
     text: "Had a burst pipe at 11pm on a Sunday — called Santa Cruz Plumbing and a tech was at my door within 45 minutes. Professional, clean, and got it fixed fast. Couldn't be more grateful. These guys are the real deal.",
     rating: 5,
     service: "Emergency Pipe Repair",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",
+    avatarAlt: "Maria T. profile photo",
   },
   {
     name: "James R.",
@@ -16,6 +19,8 @@ const reviews = [
     text: "My water heater completely died. They came out the next morning, gave me a fair quote, and had a new tankless unit installed by afternoon. No surprises on the bill, and everything works perfectly. Highly recommend.",
     rating: 5,
     service: "Water Heater Installation",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    avatarAlt: "James R. profile photo",
   },
   {
     name: "Linda K.",
@@ -23,6 +28,8 @@ const reviews = [
     text: "We'd been dealing with a slow drain in our master bathroom for months. One visit and it's completely clear. The technician was polite, explained exactly what he was doing, and cleaned up after himself. 10/10.",
     rating: 5,
     service: "Drain Cleaning",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    avatarAlt: "Linda K. profile photo",
   },
 ];
 
@@ -67,8 +74,8 @@ export default function Reviews() {
               transition={{ duration: 0.5, delay: i * 0.12 }}
               className="relative bg-[#111111] border border-white/5 rounded-2xl p-8 group hover:border-[#FBBF24]/20 transition-all duration-300"
             >
-              {/* Glow */}
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.04)_0%,transparent_70%)]" />
+              {/* Gold glow on hover */}
+              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.05)_0%,transparent_70%)]" />
 
               <div className="relative">
                 <Stars />
@@ -77,12 +84,25 @@ export default function Reviews() {
                   &ldquo;{r.text}&rdquo;
                 </p>
 
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-white font-semibold text-sm">{r.name}</p>
-                    <p className="text-white/40 text-xs">{r.location}</p>
+                {/* Reviewer row with avatar */}
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    {/* Avatar */}
+                    <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-white/10 flex-shrink-0">
+                      <Image
+                        src={r.avatar}
+                        alt={r.avatarAlt}
+                        fill
+                        className="object-cover object-center"
+                        sizes="40px"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-white font-semibold text-sm">{r.name}</p>
+                      <p className="text-white/40 text-xs">{r.location}</p>
+                    </div>
                   </div>
-                  <span className="text-xs text-[#4DD9C0] bg-[#4DD9C0]/10 px-2 py-1 rounded-full">
+                  <span className="text-xs text-[#4DD9C0] bg-[#4DD9C0]/10 px-2 py-1 rounded-full whitespace-nowrap">
                     {r.service}
                   </span>
                 </div>
