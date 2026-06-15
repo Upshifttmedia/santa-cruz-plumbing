@@ -12,7 +12,7 @@ const services = [
     ),
     title: "Drain Cleaning",
     desc: "Fast clog removal for sinks, showers, toilets & main lines.",
-    img: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80",
+    img: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400&q=80",
     alt: "Plumber clearing a drain",
   },
   {
@@ -56,7 +56,7 @@ const services = [
     ),
     title: "Toilet & Faucet Repair",
     desc: "Running toilets, dripping faucets — fixed fast, no mess.",
-    img: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80",
+    img: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&q=80",
     alt: "Toilet and faucet repair",
   },
   {
